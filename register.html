@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="register.css"/>
+    <title>Registration Form</title>
+</head>
+<body>
+    <div>
+        <h1 class="heading">Registration</h1>
+        <form>
+            <table>
+                <tr>
+                    <th class="detail" id="username">Username:  </th>
+                    <th><input type="text" class="detailvalue" required/></th>
+                   
+                </tr>
+                <tr><th><br></th></tr>
+                <tr>
+                    <th class="detail" id="email">Email:  </th>
+                    <th><input type="email" class="detailvalue" required/></th>
+                </tr>
+                <tr><th><br></th></tr>
+                <tr>
+                    <th class="detail" id="pass">Password:  </th>
+                    <th><input type="password" class="detailvalue" required/></th>
+                </tr>
+                <tr><th><br></th></tr>
+                <tr>
+                    <th class="detail" id="cpass">Confirm Password:  </th>
+                    <th><input type="password" class="detailvalue" required/></th>
+                </tr>
+                <tr><th><br></th></tr>
+                
+                <tr >
+                    <th > <input id="register" type="submit" value="Register" class="button btn1"/></th>
+                     <th ><a href="login.html"><input type="button" value="Login" class="button btn2" /></a></th>
+                </tr>
+                
+            </table>
+        </form>
+    </div>
+
+    
+</body>
+<script>
+  const form = document.querySelector('form');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const inputs = document.querySelectorAll('.detailvalue');
+    const username = inputs[0].value.trim();
+    const email = inputs[1].value.trim();
+    const password = inputs[2].value;
+    const confirmPassword = inputs[3].value;
+
+    if (password !== confirmPassword) {
+      alert('Passwords do not match!');
+      return;
+    }
+
+   
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+
+    const userExists = users.some(user => user.username === username || user.email === email);
+
+    if (userExists) {
+      alert('Username or email already registered!');
+      return;
+    }
+
+ 
+    users.push({ username, email, password });
+    localStorage.setItem('users', JSON.stringify(users));
+
+    alert('Registration successful! Please login.');
+    window.location.href = 'login.html'; 
+  });
+</script>
+
+</html>
